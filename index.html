@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PWA settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#216a2b">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/628/628283.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <div class="logo-text">
+                    <h1>AgriConnect</h1>
+                    <p>Smart Farming, Better Future</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav" id="main-nav">
+                <a href="#" class="active" data-nav="home">Home</a>
+                <a href="#" data-nav="market">Market Prices</a>
+                <a href="#" data-nav="doctor">Crop Doctor</a>
+                <a href="#" data-nav="weather">Weather</a>
+                <a href="#" data-nav="selling">Direct Selling</a>
+                <a href="#" data-nav="chat">Expert Chat</a>
+                <a href="#" data-nav="listings">My Listings</a>
+            </nav>
+            <div class="header-actions">
+                <div class="location-selector dropdown-trigger" id="location-trigger">
+                    <i class="fa-solid fa-location-dot icon-green"></i>
+                    <span id="current-location">Kozhikode, Kerala</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                    <div class="dropdown-menu" id="location-dropdown">
+                        <div class="dropdown-item" onclick="selectLocation('Kozhikode, Kerala')">Kozhikode, Kerala</div>
+                        <div class="dropdown-item" onclick="selectLocation('Wayanad, Kerala')">Wayanad, Kerala</div>
+                        <div class="dropdown-item" onclick="selectLocation('Malappuram, Kerala')">Malappuram, Kerala</div>
+                    </div>
+                </div>
+                <div class="notifications dropdown-trigger" id="notification-trigger">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge" id="notification-badge">3</span>
+                    <div class="dropdown-menu" id="notification-dropdown">
+                        <div class="dropdown-header">Notifications</div>
+                        <div class="dropdown-item">New message from Expert</div>
+                        <div class="dropdown-item">Price drop for Pepper</div>
+                        <div class="dropdown-item">Heavy rain expected today</div>
+                    </div>
+                </div>
+                <div class="user-profile dropdown-trigger" id="profile-trigger">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="User">
+                    <span>Hello, Rafi</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                    <div class="dropdown-menu" id="profile-dropdown">
+                        <div class="dropdown-item"><i class="fa-regular fa-user"></i> My Profile</div>
+                        <div class="dropdown-item"><i class="fa-solid fa-gear"></i> Settings</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item text-danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Top Section: Hero & Market Prices -->
+            <section class="top-section">
+                <!-- Hero Banner -->
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <h2>Empowering Farmers<br><span>Everyday</span></h2>
+                        <h3>Grow More, Earn More.</h3>
+                        <p>All in one solution for modern farmers to<br>increase productivity and profitability.</p>
+                        <div class="hero-actions">
+                            <button class="btn-primary" onclick="scrollToSection('market-prices')">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+                            <button class="btn-secondary" onclick="alert('Video playing feature coming soon!')"><i class="fa-solid fa-circle-play"></i> Watch Video</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Prices Widget -->
+                <div class="market-prices-widget card" id="market-prices">
+                    <div class="widget-header">
+                        <h3>Market Prices</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="widget-filters">
+                        <div class="filter-dropdown dropdown-trigger" id="market-loc-trigger">
+                            <i class="fa-solid fa-location-dot icon-green"></i> <span id="market-loc">Kozhikode Market</span> <i class="fa-solid fa-chevron-down"></i>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" onclick="selectMarketLoc('Kozhikode Market')">Kozhikode Market</div>
+                                <div class="dropdown-item" onclick="selectMarketLoc('Wayanad Market')">Wayanad Market</div>
+                            </div>
+                        </div>
+                        <div class="filter-dropdown dropdown-trigger">
+                            <i class="fa-regular fa-calendar icon-green"></i> Today <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="price-list" id="price-list">
+                        <!-- Items rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Access Nav -->
+            <section class="quick-access">
+                <div class="qa-item card" onclick="scrollToSection('market-prices')">
+                    <div class="qa-icon-wrapper"><i class="fa-solid fa-chart-line icon-orange"></i></div>
+                    <div class="qa-text">
+                        <h4>Market Prices</h4>
+                        <p>Live Prices</p>
+                    </div>
+                </div>
+                <div class="qa-item card" onclick="scrollToSection('crop-doctor')">
+                    <div class="qa-icon-wrapper"><i class="fa-solid fa-shield-halved icon-green"></i></div>
+                    <div class="qa-text">
+                        <h4>Crop Doctor</h4>
+                        <p>AI Disease Check</p>
+                    </div>
+                </div>
+                <div class="qa-item card" onclick="scrollToSection('weather-widget')">
+                    <div class="qa-icon-wrapper"><i class="fa-solid fa-cloud-sun icon-blue"></i></div>
+                    <div class="qa-text">
+                        <h4>Weather</h4>
+                        <p>Live Updates</p>
+                    </div>
+                </div>
+                <div class="qa-item card" onclick="openModal('addCropModal')">
+                    <div class="qa-icon-wrapper"><i class="fa-solid fa-basket-shopping icon-orange"></i></div>
+                    <div class="qa-text">
+                        <h4>Direct Selling</h4>
+                        <p>Sell Your Crops</p>
+                    </div>
+                </div>
+                <div class="qa-item card" onclick="alert('Equipment renting coming soon!')">
+                    <div class="qa-icon-wrapper"><i class="fa-solid fa-tractor icon-green"></i></div>
+                    <div class="qa-text">
+                        <h4>Equipment</h4>
+                        <p>Rent & Hire</p>
+                    </div>
+                </div>
+                <div class="qa-item card" onclick="openModal('chatModal')">
+                    <div class="qa-icon-wrapper"><i class="fa-solid fa-comments icon-green"></i></div>
+                    <div class="qa-text">
+                        <h4>Expert Chat</h4>
+                        <p>Talk to Experts</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Middle Section -->
+            <section class="middle-section">
+                <!-- AI Crop Doctor -->
+                <div class="crop-doctor-widget card" id="crop-doctor">
+                    <div class="widget-header">
+                        <h3>AI Crop Doctor</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="doctor-content">
+                        <div class="scan-banner">
+                            <div class="scan-info">
+                                <h4>AI Disease Detection</h4>
+                                <p>Take a picture of your crop<br>leaf to detect disease</p>
+                                <button class="btn-scan" onclick="openModal('scanModal')"><i class="fa-solid fa-camera"></i> Scan Now</button>
+                            </div>
+                        </div>
+                        <div class="recent-scans">
+                            <h4>Recent Scans</h4>
+                            <div class="scan-list" id="scan-list">
+                                <!-- Scans rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather -->
+                <div class="weather-widget" id="weather-widget">
+                    <div class="weather-widget-header">
+                        <h3>Weather</h3>
+                    </div>
+                    <div class="weather-card">
+                        <div class="weather-top">
+                            <div class="weather-location">
+                                <i class="fa-solid fa-location-dot"></i> <span id="weather-loc-display">Kozhikode, Kerala</span>
+                            </div>
+                            <span class="today-text">Today</span>
+                        </div>
+                        <div class="weather-main-box">
+                            <div class="current-weather">
+                                <i class="fa-solid fa-cloud-sun fa-3x" id="weather-icon-main"></i>
+                                <div class="temp-info">
+                                    <h2 id="weather-temp-main">28°C</h2>
+                                    <p id="weather-desc-main">Partly Cloudy</p>
+                                </div>
+                            </div>
+                            <div class="weather-stats">
+                                <div class="stat"><i class="fa-solid fa-droplet"></i> <span>Humidity</span> <strong id="weather-humidity">79%</strong></div>
+                                <div class="stat"><i class="fa-solid fa-wind"></i> <span>Wind</span> <strong id="weather-wind">12 km/h</strong></div>
+                                <div class="stat"><i class="fa-solid fa-umbrella"></i> <span>Rain Chance</span> <strong id="weather-rain">40%</strong></div>
+                            </div>
+                        </div>
+                        <div class="hourly-forecast">
+                            <div class="hour-item">
+                                <span>Now</span>
+                                <i class="fa-solid fa-cloud-sun"></i>
+                                <span>28°</span>
+                            </div>
+                            <div class="hour-item">
+                                <span>11 AM</span>
+                                <i class="fa-solid fa-cloud-sun"></i>
+                                <span>29°</span>
+                            </div>
+                            <div class="hour-item">
+                                <span>12 PM</span>
+                                <i class="fa-regular fa-sun"></i>
+                                <span>30°</span>
+                            </div>
+                            <div class="hour-item">
+                                <span>1 PM</span>
+                                <i class="fa-regular fa-sun"></i>
+                                <span>30°</span>
+                            </div>
+                            <div class="hour-item">
+                                <span>2 PM</span>
+                                <i class="fa-solid fa-cloud-sun"></i>
+                                <span>29°</span>
+                            </div>
+                            <div class="hour-item">
+                                <span>3 PM</span>
+                                <i class="fa-solid fa-cloud"></i>
+                                <span>28°</span>
+                            </div>
+                        </div>
+                        <div class="forecast-footer">
+                            <span>7 Days Forecast</span>
+                            <a href="#" class="view-all">View Full Forecast</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Selling & Listings -->
+                <div class="right-column-widgets">
+                    <div class="direct-selling-widget">
+                        <h3>Direct Selling</h3>
+                        <div class="selling-banner">
+                            <div class="selling-info">
+                                <h4>Sell Your Crops<br>Directly to Buyers</h4>
+                                <button class="btn-add" onclick="openModal('addCropModal')"><i class="fa-solid fa-plus"></i> Add New Crop</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="my-listings-widget">
+                        <div class="widget-header">
+                            <h3>My Listings</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="listings-list" id="listings-list">
+                            <!-- Listings rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Banner -->
+            <section class="features-banner card">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="feature-text">
+                            <h4>Increase Profit</h4>
+                            <p>Better decision,<br>better yield</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+                        <div class="feature-text">
+                            <h4>Save Time</h4>
+                            <p>All farming needs<br>in your pocket</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="feature-text">
+                            <h4>Trusted & Secure</h4>
+                            <p>Reliable information<br>you can trust</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-help">
+                    <div class="help-text">
+                        <h4>Need Help?</h4>
+                        <p>Chat with our Agricultural Expert</p>
+                        <button class="btn-chat" onclick="openModal('chatModal')">Chat Now</button>
+                    </div>
+                    <div class="expert-avatar">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="Expert">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Scan Modal -->
+    <div class="modal-overlay" id="scanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Scan Crop Leaf</h3>
+                <button class="close-btn" onclick="closeModal('scanModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="scan-area" id="scan-area" onclick="startScan()">
+                    <i class="fa-solid fa-cloud-arrow-up fa-3x"></i>
+                    <p>Click here to upload leaf image or take a photo</p>
+                </div>
+                <div class="scanning-loader" id="scanning-loader" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing leaf with AI...</p>
+                </div>
+                <div class="scan-result" id="scan-result" style="display: none;">
+                    <div class="scan-result-img"></div>
+                    <h4 class="text-danger" id="scan-disease-name">Disease Detected</h4>
+                    <p>Recommendation: Use appropriate fungicides and ensure good drainage.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('scanModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Crop Modal -->
+    <div class="modal-overlay" id="addCropModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Crop Listing</h3>
+                <button class="close-btn" onclick="closeModal('addCropModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="addCropForm" onsubmit="submitCrop(event)">
+                    <div class="form-group">
+                        <label>Crop Name</label>
+                        <input type="text" id="cropNameInput" required placeholder="e.g. Tomato">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="text" id="cropQtyInput" required placeholder="e.g. 50 kg">
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₹)</label>
+                            <input type="number" id="cropPriceInput" required placeholder="e.g. 40">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit</label>
+                        <select id="cropUnitInput">
+                            <option value="/ kg">per kg</option>
+                            <option value="/ piece">per piece</option>
+                            <option value="/ ton">per ton</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary w-100 mt-3" style="justify-content: center;">List Crop</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal-overlay" id="chatModal">
+        <div class="modal-content chat-modal-content">
+            <div class="modal-header bg-green text-white">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="Expert" style="width: 30px; border-radius: 50%;">
+                    <h3>Agricultural Expert</h3>
+                </div>
+                <button class="close-btn text-white" onclick="closeModal('chatModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body chat-body" id="chat-messages">
+                <div class="chat-message received">
+                    <p>Hello! How can I help you with your crops today?</p>
+                    <span class="chat-time">10:00 AM</span>
+                </div>
+            </div>
+            <div class="modal-footer chat-footer">
+                <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="handleChatEnter(event)">
+                <button class="btn-primary icon-btn" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <div class="logo">
+                    <i class="fa-solid fa-leaf"></i>
+                    <div class="logo-text">
+                        <h2>AgriConnect</h2>
+                        <p>Smart Farming, Better Future</p>
+                    </div>
+                </div>
+                <p class="brand-desc">Empowering farmers with technology<br>and knowledge to build a better future.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Market Prices</a></li>
+                    <li><a href="#">Crop Doctor</a></li>
+                    <li><a href="#">Weather</a></li>
+                    <li><a href="#">Direct Selling</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">How it Works</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col download-col">
+                <h4>Download Our App</h4>
+                <div class="app-buttons">
+                    <button class="btn-app">
+                        <i class="fa-brands fa-google-play"></i>
+                        <div class="btn-text">
+                            <span>GET IT ON</span>
+                            <strong>Google Play</strong>
+                        </div>
+                    </button>
+                    <button class="btn-app">
+                        <i class="fa-brands fa-apple"></i>
+                        <div class="btn-text">
+                            <span>Download on the</span>
+                            <strong>App Store</strong>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AgriConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then((registration) => {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, (err) => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
